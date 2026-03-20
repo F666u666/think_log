@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ひとり会議 @think_log ｜ SNS戦略書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --off-white: #FAFAF9;
+    --cream: #F5F3EF;
+    --blush: #F0E8E2;
+    --stone: #E8E2DA;
+    --ink: #1A1714;
+    --ink-light: #3D3733;
+    --muted: #8C8479;
+    --accent: #C4A882;
+    --accent-dark: #9B7E5E;
+    --sage: #9BAF9B;
+    --rose: #D4A5A5;
+    --border: #EAE5DF;
+    --border-dark: #D4CEC6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--off-white);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #F0E8E2 0%, transparent 70%);
+    opacity: 0.8;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #E8EDE8 0%, transparent 70%);
+    opacity: 0.6;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    border: 1px solid var(--accent);
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 88px);
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .cover-sub {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(14px, 2vw, 17px);
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .cover-meta-item {
+    text-align: center;
+  }
+
+  .cover-meta-item .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-item .value {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    color: var(--ink-light);
+    font-weight: 400;
+  }
+
+  .cover-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border-dark);
+    margin: 0 auto 60px;
+    opacity: 0;
+    animation: fadeIn 0.8s 1s forwards;
+  }
+
+  /* ─── LAYOUT ─── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent-dark);
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .page { padding: 60px 24px; }
+  }
+
+  /* ─── TARGET SECTION ─── */
+  .target-hero {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 48px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .target-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,168,130,0.3) 0%, transparent 70%);
+  }
+
+  .target-hero .label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .target-hero h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .target-hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .psychology-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 640px) { .psychology-row { grid-template-columns: 1fr; } }
+
+  .psych-card {
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+
+  .psych-card.surface { background: var(--blush); }
+  .psych-card.fear { background: #EDE8F0; }
+  .psych-card.deep { background: #E8EDE8; }
+
+  .psych-card .psych-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .psych-card p {
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+
+  /* ─── CONTENT AXIS ─── */
+  .axis-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .axis-item:last-child { border-bottom: none; }
+
+  .axis-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--stone);
+    line-height: 1;
+    min-width: 40px;
+    font-style: italic;
+  }
+
+  .axis-content h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .axis-content .theme {
+    font-size: 13px;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+
+  .axis-content .experience {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ─── NETA LIST ─── */
+  .neta-section {
+    margin-bottom: 48px;
+  }
+
+  .neta-category {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    font-weight: 500;
+    padding: 8px 16px;
+    background: var(--blush);
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .neta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 640px) { .neta-grid { grid-template-columns: 1fr; } }
+
+  .neta-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .neta-item:hover {
+    border-color: var(--accent);
+    background: var(--cream);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+
+  .neta-no {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--stone);
+    min-width: 28px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .neta-text {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* ─── NOTE SECTION ─── */
+  .note-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+
+  .note-item:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    border-left-color: var(--accent-dark);
+  }
+
+  .note-item .note-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  .note-item .note-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── SYSTEM BOX ─── */
+  .system-box {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 20px;
+  }
+
+  .system-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .code-block {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.85);
+    overflow-x: auto;
+  }
+
+  .code-block .comment {
+    color: var(--accent);
+  }
+
+  .system-box p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  /* ─── WORD TAGS ─── */
+  .tag-group { margin-bottom: 24px; }
+
+  .tag-group-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 400;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tag:hover { transform: translateY(-1px); }
+
+  .tag.fear { background: #F5EDEE; border-color: #DFC5C7; color: #7D4E52; }
+  .tag.change { background: #EDF0F5; border-color: #C5CFDC; color: #3D5478; }
+  .tag.action { background: #EDF5ED; border-color: #C5DCC5; color: #3D6640; }
+  .tag.think { background: #F5F0ED; border-color: #DCD0C5; color: #6B5040; }
+  .tag.trigger { background: #F5F5ED; border-color: #DCDC C5; color: #5A5A30; }
+  .tag.trigger { background: #F5F5ED; border-color: #DCDCC5; color: #5A5A30; }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--stone);
+    font-size: 18px;
+    letter-spacing: 0.3em;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 60px 40px;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  footer .footer-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--ink);
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  footer .footer-sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    z-index: 100;
+  }
+
+  nav .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--ink);
+    font-style: italic;
+    margin-right: auto;
+  }
+
+  nav a {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--ink); }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; gap: 16px; }
+    nav a { display: none; }
+  }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 24px 0;
+  }
+
+  .highlight p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    color: var(--ink-light);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .highlight strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="cover-badge">SNS Content Strategy 2026</span>
+  <h1 class="cover-title">ひとり会議</h1>
+  <p class="cover-sub">@think_log ｜ 思考と習慣を変えて自分らしく生きる</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="label">Concept</span>
+      <span class="value">1日10分で思考と習慣をアップデート</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">Platform</span>
+      <span class="value">Instagram / Threads / X / note</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">Achievement</span>
+      <span class="value">note累計1,000万円 / アウトプット500枚</span>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">ひとり会議</span>
+  <a href="#target">ターゲット</a>
+  <a href="#axis">コンテンツ軸</a>
+  <a href="#neta">ネタ</a>
+  <a href="#note">note記事</a>
+  <a href="#words">ワード</a>
+  <a href="#system">システム</a>
+</nav>
+
+<!-- 01 TARGET -->
+<section id="target" class="page">
+  <span class="section-num">01 — Target</span>
+  <h2 class="section-title">誰に向けて、<em>何を届けるか</em></h2>
+
+  <div class="target-hero fade-in">
+    <span class="label">Core Target</span>
+    <h3>「自分を変えたい・整えたい」<br>20〜35歳</h3>
+    <p>「在宅で稼ぎたい人」ではなく「内面を整えたい人」。<br>「自分軸・自分磨き・習慣」で検索している層。頭がごちゃごちゃする / 先延ばし癖がある / 変わりたいのに変われない。</p>
+  </div>
+
+  <div class="psychology-row fade-in">
+    <div class="psych-card surface">
+      <span class="psych-label">Surface — 口に出せること</span>
+      <p>習慣を作りたい<br>思考を整えたい<br>自分軸を持ちたい</p>
+    </div>
+    <div class="psych-card fear">
+      <span class="psych-label">Fear — 本音の恐怖</span>
+      <p>このままの自分が続く漠然とした不安<br>変わろうとして失敗し続ける自己嫌悪</p>
+    </div>
+    <div class="psych-card deep">
+      <span class="psych-label">Deep — 本当の欲求</span>
+      <p>「自分はちゃんとやれる」という実感と自信がほしい</p>
+    </div>
+  </div>
+
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <span class="card-label">ターゲットの1日</span>
+      <div class="card-body">
+        朝 → なんとなくスマホを見て始まる。今日こそ変わろうと思ってる。<br><br>
+        昼 → 仕事や人間関係で疲弊。頭がごちゃごちゃしてくる。<br><br>
+        夜 → 「また何もできなかった」と感じながら眠る。
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-label">反応するトリガー</span>
+      <div class="card-body">
+        ✦ 「これ自分のことだ」という共感<br><br>
+        ✦ 「知らないとまずい」という軽い恐怖<br><br>
+        ✦ 「これなら自分にもできそう」という希望<br><br>
+        ✦ 「誰かに教えたい」という知的好奇心
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider">· · ·</div>
+
+<!-- 02 CONTENT AXIS -->
+<section id="axis" class="page">
+  <span class="section-num">02 — Content Axis</span>
+  <h2 class="section-title">コンテンツ<em>6軸</em></h2>
+
+  <div class="highlight fade-in">
+    <p>核心コンセプト：<strong>「お金のなかった20歳の自分が買ってでも読みたい内容に絞る」</strong><br>
+    ありきたりな文章ではなく「俺だからこそ発信できる内容」にする。</p>
+  </div>
+
+  <div class="card fade-in" style="padding: 16px 32px;">
+    <div class="axis-item">
+      <span class="axis-num">1</span>
+      <div class="axis-content">
+        <h3>基本習慣（思考・心身）</h3>
+        <div class="theme">自動運転モードで好転していくための習慣設計</div>
+        <div class="experience">→ 1年間500枚アウトプットした体験</div>
+      </div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-num">2</span>
+      <div class="axis-content">
+        <h3>頭の使い方（凡人の成果術）</h3>
+        <div class="theme">才能がなくても成果を出す思考の設計</div>
+        <div class="experience">→ 才能ない→数でカバーした体験</div>
+      </div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-num">3</span>
+      <div class="axis-content">
+        <h3>読書論（知恵と思考）</h3>
+        <div class="theme">本を「使える知識」に変える読み方</div>
+        <div class="experience">→ リサーチして自分事化する型</div>
+      </div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-num">4</span>
+      <div class="axis-content">
+        <h3>言語化力（理解・伝達）</h3>
+        <div class="theme">モヤモヤを言葉にして構造化する力</div>
+        <div class="experience">→ 感覚を構造化できた体験</div>
+      </div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-num">5</span>
+      <div class="axis-content">
+        <h3>SNS発信術（X / note）</h3>
+        <div class="theme">文章発信のみで伸ばした方法</div>
+        <div class="experience">→ X1日10投稿・インスタ1日4投稿の体験</div>
+      </div>
+    </div>
+    <div class="axis-item">
+      <span class="axis-num">6</span>
+      <div class="axis-content">
+        <h3>独自視点（逆説・常識破壊）</h3>
+        <div class="theme">常識をひっくり返して新しい視点を見つける</div>
+        <div class="experience">→ 逆説思考が体に染みついてる体験</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider">· · ·</div>
+
+<!-- 03 NETA -->
+<section id="neta" class="page">
+  <span class="section-num">03 — Content Ideas</span>
+  <h2 class="section-title">バズる投稿<em>ネタ50選</em></h2>
+
+  <!-- やめるだけ系 -->
+  <div class="neta-section fade-in">
+    <span class="neta-category">やめるだけ・間違いを暴く系</span>
+    <div class="neta-grid">
+      <div class="neta-item"><span class="neta-no">1</span><span class="neta-text">実は思考力を劣化させている習慣TOP10</span></div>
+      <div class="neta-item"><span class="neta-no">2</span><span class="neta-text">25歳から絶対やってはいけない朝の習慣7選</span></div>
+      <div class="neta-item"><span class="neta-no">3</span><span class="neta-text">「良かれと思って」やってる逆効果の自己投資ワースト5</span></div>
+      <div class="neta-item"><span class="neta-no">4</span><span class="neta-text">脳科学が証明したアウトプットの正解と罪悪な間違い</span></div>
+      <div class="neta-item"><span class="neta-no">5</span><span class="neta-text">組み合わせると逆効果になる習慣リスト</span></div>
+      <div class="neta-item"><span class="neta-no">6</span><span class="neta-text">読書の「正しいやり方」知らないと全部無駄になる</span></div>
+      <div class="neta-item"><span class="neta-no">7</span><span class="neta-text">自己啓発に頼る前にやめるべき習慣まとめ</span></div>
+      <div class="neta-item"><span class="neta-no">8</span><span class="neta-text">コスパ最悪な自己投資ランキング（500枚アウトプットした結論）</span></div>
+      <div class="neta-item"><span class="neta-no">9</span><span class="neta-text">頭がいい人が密かにやめていること10個</span></div>
+      <div class="neta-item"><span class="neta-no">10</span><span class="neta-text">情報収集しすぎると頭が悪くなる理由</span></div>
+    </div>
+  </div>
+
+  <!-- 正解系 -->
+  <div class="neta-section fade-in">
+    <span class="neta-category">正解を教える・科学×実績系</span>
+    <div class="neta-grid">
+      <div class="neta-item"><span class="neta-no">11</span><span class="neta-text">脳科学が証明した習慣の正しい順番と理由</span></div>
+      <div class="neta-item"><span class="neta-no">12</span><span class="neta-text">先延ばし・集中力・モヤモヤ別の最短解決ルート</span></div>
+      <div class="neta-item"><span class="neta-no">13</span><span class="neta-text">500枚アウトプットして「これだけでよかった」思考習慣の結論</span></div>
+      <div class="neta-item"><span class="neta-no">14</span><span class="neta-text">人生が劇的に変わった人がやっていた共通の習慣</span></div>
+      <div class="neta-item"><span class="neta-no">15</span><span class="neta-text">1日10分で思考の質が変わる唯一のやり方</span></div>
+      <div class="neta-item"><span class="neta-no">16</span><span class="neta-text">頭の整理に効く方法vs意味がなかった方法（全部試した結論）</span></div>
+      <div class="neta-item"><span class="neta-no">17</span><span class="neta-text">無料でできることvs絶対ケチってはいけない自己投資</span></div>
+      <div class="neta-item"><span class="neta-no">18</span><span class="neta-text">睡眠中に思考力が落ちる原因と今夜から変えられること</span></div>
+      <div class="neta-item"><span class="neta-no">19</span><span class="neta-text">習慣化に本当に必要なもの・いらないものを分ける基準</span></div>
+      <div class="neta-item"><span class="neta-no">20</span><span class="neta-text">日本人に本当に効く思考習慣TOP10（論文ベース）</span></div>
+    </div>
+  </div>
+
+  <!-- 常識破壊系 -->
+  <div class="neta-section fade-in">
+    <span class="neta-category">あなたは間違ってる・常識破壊系</span>
+    <div class="neta-grid">
+      <div class="neta-item"><span class="neta-no">21</span><span class="neta-text">「早起きすれば変わる」は半分嘘という話</span></div>
+      <div class="neta-item"><span class="neta-no">22</span><span class="neta-text">意志力で習慣化しようとしてる人が全員失敗する理由</span></div>
+      <div class="neta-item"><span class="neta-no">23</span><span class="neta-text">モチベーションに頼ってる人が一生変われない構造</span></div>
+      <div class="neta-item"><span class="neta-no">24</span><span class="neta-text">努力量を増やすほど成果が下がるタイミングの見分け方</span></div>
+      <div class="neta-item"><span class="neta-no">25</span><span class="neta-text">「自分を変えたい」が口癖の人ほど変われない逆説</span></div>
+      <div class="neta-item"><span class="neta-no">26</span><span class="neta-text">本をたくさん読んでも賢くならない人の共通点</span></div>
+      <div class="neta-item"><span class="neta-no">27</span><span class="neta-text">計画を立てるほど行動できなくなるメカニズム</span></div>
+      <div class="neta-item"><span class="neta-no">28</span><span class="neta-text">ポジティブ思考が思考停止を招くパターン</span></div>
+      <div class="neta-item"><span class="neta-no">29</span><span class="neta-text">頑張れない日の方が思考が深まる理由</span></div>
+      <div class="neta-item"><span class="neta-no">30</span><span class="neta-text">自己投資1,000時間やって気づいた「やらなくていいこと」</span></div>
+    </div>
+  </div>
+
+  <!-- 美容移植系 -->
+  <div class="neta-section fade-in">
+    <span class="neta-category">美容ネタ構造を移植した系（高エンゲージメント型）</span>
+    <div class="neta-grid">
+      <div class="neta-item"><span class="neta-no">31</span><span class="neta-text">老けを加速させるスキンケアのように「思考力を劣化させる習慣TOP10」</span></div>
+      <div class="neta-item"><span class="neta-no">32</span><span class="neta-text">25歳から絶対やってはいけない夜の習慣7選（思考版）</span></div>
+      <div class="neta-item"><span class="neta-no">33</span><span class="neta-text">美容皮膚科学→「脳科学が証明した思考の正しい順番と理由」</span></div>
+      <div class="neta-item"><span class="neta-no">34</span><span class="neta-text">コスパ最悪な美容行動→「コスパ最悪な自己投資ランキング（課金100万超の結論）」</span></div>
+      <div class="neta-item"><span class="neta-no">35</span><span class="neta-text">老けない人が密かにやめていること→「頭がいい人が密かにやめてる習慣10個」</span></div>
+      <div class="neta-item"><span class="neta-no">36</span><span class="neta-text">「重ね塗りが逆効果」→「頑張りを重ねるほど逆効果になる条件」</span></div>
+      <div class="neta-item"><span class="neta-no">37</span><span class="neta-text">美容医療に頼る前に→「自己啓発本に頼る前にやめるべき習慣まとめ」</span></div>
+      <div class="neta-item"><span class="neta-no">38</span><span class="neta-text">プチプラで代替できるもの→「無料でできることvs絶対ケチってはいけない自己投資」</span></div>
+    </div>
+  </div>
+
+  <!-- 数字・ランキング系 -->
+  <div class="neta-section fade-in">
+    <span class="neta-category">数字・ランキング・リスト系</span>
+    <div class="neta-grid">
+      <div class="neta-item"><span class="neta-no">39</span><span class="neta-text">思考力が上がった習慣ランキング（体験談つき）</span></div>
+      <div class="neta-item"><span class="neta-no">40</span><span class="neta-text">やめて人生が変わった習慣ベスト10</span></div>
+      <div class="neta-item"><span class="neta-no">41</span><span class="neta-text">在宅1年間で試した自己投資、効果あり・なし全リスト</span></div>
+      <div class="neta-item"><span class="neta-no">42</span><span class="neta-text">「変わった」と感じた瞬間TOP5（500枚の記録より）</span></div>
+      <div class="neta-item"><span class="neta-no">43</span><span class="neta-text">習慣化に成功した人・失敗した人の行動の違い8つ</span></div>
+      <div class="neta-item"><span class="neta-no">44</span><span class="neta-text">INFPが在宅で成果を出すためにやめた習慣リスト</span></div>
+      <div class="neta-item"><span class="neta-no">45</span><span class="neta-text">webマーケターが思う「自己投資でROIが高いもの」ランキング</span></div>
+      <div class="neta-item"><span class="neta-no">46</span><span class="neta-text">25歳から30歳の間にやっておけばよかった思考習慣10個</span></div>
+    </div>
+  </div>
+
+  <!-- 共感系 -->
+  <div class="neta-section fade-in">
+    <span class="neta-category">共感・等身大系</span>
+    <div class="neta-grid">
+      <div class="neta-item"><span class="neta-no">47</span><span class="neta-text">INFPが在宅を選んだ本当の理由</span></div>
+      <div class="neta-item"><span class="neta-no">48</span><span class="neta-text">ひとりで考える時間が一番好きな人に伝えたいこと</span></div>
+      <div class="neta-item"><span class="neta-no">49</span><span class="neta-text">自己評価が低い人ほど実力が高い理由</span></div>
+      <div class="neta-item"><span class="neta-no">50</span><span class="neta-text">才能なかった俺が数でカバーして気づいたこと</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider">· · ·</div>
+
+<!-- 04 NOTE -->
+<section id="note" class="page">
+  <span class="section-num">04 — note Articles</span>
+  <h2 class="section-title">noteサブスク<em>記事案</em></h2>
+
+  <div class="highlight fade-in">
+    <p>月800円のサブスク。目標125人で月10万円。<br>
+    <strong>過去450枚のアウトプット資産</strong>をジャンル別にnote化する。そのまま出せるもの約50%、変換が必要なもの約50%。</p>
+  </div>
+
+  <div class="fade-in">
+    <div class="note-item">
+      <div class="note-title">意志力で習慣化しようとしてた俺が、仕組みに切り替えて変わった1年間の記録</div>
+      <div class="note-desc">軸①基本習慣 ／ 体験談ベース ／ 失敗→気づき→変化の構造</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">500枚アウトプットして気づいた「これだけでよかった」思考習慣の結論</div>
+      <div class="note-desc">軸①基本習慣 ／ 実績×結論型 ／ 最もシェアされやすい型</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">脳科学が証明したアウトプットの正解と、俺がやってた罪悪な間違い</div>
+      <div class="note-desc">軸②頭の使い方 ／ 科学×体験型 ／ 「間違いを暴く」構造</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">本を読んでも変わらなかった俺が、読書で変わるようになった唯一の方法</div>
+      <div class="note-desc">軸③読書論 ／ 自分事化する型 ／ 「リサーチ→実践」の構造</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">モヤモヤを言葉にできるようになった練習法（感覚を構造化する方法）</div>
+      <div class="note-desc">軸④言語化力 ／ how-to型 ／ 保存率が高い実用コンテンツ</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">X1日10投稿を1年続けてわかった、発信が続く人・続かない人の構造の違い</div>
+      <div class="note-desc">軸⑤SNS発信術 ／ 実績×分析型 ／ SNS系フォロワーにも刺さる</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">頑張れない日の方が思考が深まる理由（逆説思考が生産性を上げた話）</div>
+      <div class="note-desc">軸⑥独自視点 ／ 逆説×体験型 ／ コメント誘発しやすい</div>
+    </div>
+    <div class="note-item">
+      <div class="note-title">AIで投稿を量産してる裏側を全部公開する（Claude Codeで@think_logを自動化した話）</div>
+      <div class="note-desc">軸⑤SNS発信術 ／ 裏側公開型 ／ ストーリー→note誘導の導線</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider">· · ·</div>
+
+<!-- 05 WORDS -->
+<section id="words" class="page">
+  <span class="section-num">05 — Key Words</span>
+  <h2 class="section-title">ターゲットに<em>刺さるワード</em></h2>
+
+  <div class="fade-in">
+    <div class="tag-group">
+      <span class="tag-group-label">恐怖・焦り系 — 最も反応が高い</span>
+      <div class="tags">
+        <span class="tag fear">詰む</span>
+        <span class="tag fear">手遅れ</span>
+        <span class="tag fear">やばい</span>
+        <span class="tag fear">差がつく</span>
+        <span class="tag fear">間違った努力</span>
+        <span class="tag fear">3日坊主</span>
+        <span class="tag fear">思考停止</span>
+        <span class="tag fear">先延ばし</span>
+        <span class="tag fear">このままでいいのか</span>
+        <span class="tag fear">取り戻せない</span>
+      </div>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">変化・憧れ系</span>
+      <div class="tags">
+        <span class="tag change">自分らしく生きる</span>
+        <span class="tag change">自分軸</span>
+        <span class="tag change">他人軸を手放す</span>
+        <span class="tag change">整える</span>
+        <span class="tag change">すっきり</span>
+        <span class="tag change">心が軽くなる</span>
+        <span class="tag change">在宅</span>
+        <span class="tag change">自分と向き合う</span>
+      </div>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">習慣・行動系</span>
+      <div class="tags">
+        <span class="tag action">習慣化</span>
+        <span class="tag action">仕組み</span>
+        <span class="tag action">継続</span>
+        <span class="tag action">小さく始める</span>
+        <span class="tag action">毎日10分</span>
+        <span class="tag action">アウトプット</span>
+        <span class="tag action">積み重ね</span>
+        <span class="tag action">土台</span>
+      </div>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">思考・頭の中系</span>
+      <div class="tags">
+        <span class="tag think">頭がごちゃごちゃ</span>
+        <span class="tag think">モヤモヤ</span>
+        <span class="tag think">考えすぎ</span>
+        <span class="tag think">頭をクリアにする</span>
+        <span class="tag think">思考のクセ</span>
+        <span class="tag think">言語化</span>
+        <span class="tag think">頭の整理</span>
+      </div>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">心理トリガー系 — バズるワード</span>
+      <div class="tags">
+        <span class="tag trigger">知らないと損</span>
+        <span class="tag trigger">残酷な真実</span>
+        <span class="tag trigger">本当は教えたくない</span>
+        <span class="tag trigger">これ知らないとやばい</span>
+        <span class="tag trigger">正直これ言いたくないけど</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider">· · ·</div>
+
+<!-- 06 SYSTEM -->
+<section id="system" class="page">
+  <span class="section-num">06 — Automation System</span>
+  <h2 class="section-title">Claude Codeで<em>自動生成</em>する</h2>
+
+  <div class="highlight fade-in">
+    <p>BRAND_GUIDE.md・TOPIC_INVENTORY.md・EVIDENCE_RULES.mdの3ファイルを読み込ませるだけで、<strong>指示1つでThreads・X投稿を量産できる</strong>システムを構築する。</p>
+  </div>
+
+  <div class="system-box fade-in">
+    <h3>Step 1 — ファイルを読み込む</h3>
+    <div class="code-block">
+<span class="comment"># Claude Codeに最初に言うだけ</span>
+claude "BRAND_GUIDE.md、TOPIC_INVENTORY.md、EVIDENCE_RULES.mdを読んで。
+これがひとり会議@think_logの投稿システムの設計書です。"
+    </div>
+  </div>
+
+  <div class="system-box fade-in">
+    <h3>Step 2 — 指示1つで量産する</h3>
+    <div class="code-block">
+<span class="comment"># Threads投稿</span>
+claude "「意志力で習慣化しようとしてる人が全員失敗する理由」
+のThreads投稿を作って"
+
+<span class="comment"># X投稿 複数パターン</span>
+claude "「先延ばし癖」についてX投稿を3パターン作って。
+逆説・恐怖・共感で型を変えること"
+
+<span class="comment"># 今週分まとめて量産</span>
+claude "今週分を作って。
+Threads：3本 / X：5本 / ストーリー：7枚
+TOPIC_INVENTORYの優先度高のネタから選ぶこと"
+    </div>
+  </div>
+
+  <div class="system-box fade-in">
+    <h3>Step 3 — ストーリーで裏側を見せる</h3>
+    <p>AIで量産している裏側をストーリーで公開する。これがそのまま<strong>SNS発信術軸のコンテンツ</strong>になる。</p>
+    <div class="code-block">
+月曜：今週のネタ出しをClaude Codeに投げてる画面
+水曜：台本が30秒で生成された様子
+金曜：「今週5本できた。仕組みって最高」
+
+        ↓ ファン化
+
+ストーリーで気になる → noteで全部読む（800円/月）
+        ↓
+マネタイズ完成
+    </div>
+  </div>
+
+  <div class="grid-2 fade-in" style="margin-top: 20px;">
+    <div class="card">
+      <span class="card-label">月10万円への道</span>
+      <div class="card-body">
+        noteサブスク 800円/月<br><br>
+        50人 → 月4万円<br>
+        125人 → 月10万円<br>
+        200人 → 月16万円<br><br>
+        <strong>最大の武器：</strong>過去450枚のアーカイブが初日から提供できる
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-label">NEXT ACTION</span>
+      <div class="card-body">
+        ★★★ 最初のリール台本1本作る<br>
+        ★★★ @think_log アカウント作成<br>
+        ★★★ noteサブスク開設・初期記事5本<br>
+        ★★☆ ハイライトカバー画像作成<br>
+        ★★☆ ストーリー投稿開始<br>
+        ★☆☆ Claude Code自動化構築
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">ひとり会議</div>
+  <div class="footer-sub">@think_log ｜ SNS Content Strategy v2.0 ｜ 2026.03</div>
+</footer>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
